@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { playgroundUrl } from "@/data/siteConfig";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { categories, type Experiment } from "./registry";
 
@@ -22,7 +23,9 @@ export default function ExperimentEntry({ experiment }: { experiment: Experiment
   const ready = experiment.status === "ready" && !!Module;
   return (
     <section className="min-w-0">
-      <Link href="/playground" className="text-sm text-primary underline">{th ? "กลับไป Playground" : "Back to Playground"}</Link>
+      <a href={playgroundUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-primary underline">
+        {th ? "เปิด Playground ใน NowIDK" : "Open Playground on NowIDK"}
+      </a>
       <p className="mt-8 font-mono text-xs uppercase text-muted-foreground">EXP.{experiment.id} / {categories[experiment.category][language]}</p>
       <h1 className="mt-3 break-words font-display text-4xl font-bold sm:text-6xl">{experiment.title}</h1>
       <p className="mt-4 text-muted-foreground">{experiment.description[language]}</p>

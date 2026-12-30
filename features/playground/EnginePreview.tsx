@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { playgroundUrl } from "@/data/siteConfig";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import ExperimentShell from "./components/ExperimentShell";
 import { paletteFor, blend } from "./core/colors";
@@ -49,7 +49,9 @@ export default function EnginePreview() {
   const { language } = useLanguage();
   const th = language === "th";
   return <section className="min-w-0">
-    <Link href="/playground" className="text-sm text-primary underline">{th ? "กลับไป Playground" : "Back to Playground"}</Link>
+    <a href={playgroundUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-primary underline">
+      {th ? "เปิด Playground ใน NowIDK" : "Open Playground on NowIDK"}
+    </a>
     <p className="mt-6 font-mono text-xs text-muted-foreground">M03 / ENGINE PREVIEW</p>
     <h1 className="mt-3 font-display text-4xl font-bold">{th ? "ทดสอบระบบกลาง" : "Engine preview"}</h1>
     <p className="mb-6 mt-3 text-muted-foreground">{th ? "ตัวอย่างทดสอบ Canvas, การควบคุม และค่าตั้งต้น ไม่ใช่หนึ่งใน 8 การทดลองหลัก" : "Infrastructure demo for the canvas, controls and presets. Not one of the eight planned experiments."}</p>

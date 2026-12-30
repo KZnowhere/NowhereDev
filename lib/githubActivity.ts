@@ -42,6 +42,7 @@ async function getLatestCommit(
   try {
     const response = await fetch(`https://api.github.com/repos/${repo}/commits?per_page=1`, {
       headers: githubHeaders(),
+      signal: AbortSignal.timeout(4000),
       next: { revalidate: 3600 },
     });
 
@@ -71,8 +72,8 @@ async function getLatestCommit(
 
 export async function getGithubActivity(): Promise<GithubActivityItem[]> {
   const activity = await Promise.all(
-    portfolioProjects.map((project) =>
-      getLatestCommit(project.id, project.title, project.githubRepo),
+    portfolioProjects.flatMap(({ id, title, githubRepo }) =>
+      githubRepo ? [getLatestCommit(id, title, githubRepo)] : [],
     ),
   );
 

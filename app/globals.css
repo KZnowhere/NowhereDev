@@ -4,25 +4,23 @@
 
 @layer base {
   :root {
-    --background: 60 14% 96%;
-    --foreground: 180 9% 7%;
-
-    --card: 60 12% 98%;
-    --card-foreground: 180 9% 7%;
-
-    --muted: 60 8% 91%;
-    --muted-foreground: 180 5% 38%;
-
-    --border: 180 7% 79%;
-    --input: 180 7% 79%;
-    --ring: 189 100% 34%;
-
-    --primary: 189 100% 34%;
-    --primary-foreground: 180 20% 4%;
-
-    --secondary: 180 8% 18%;
-    --secondary-foreground: 60 14% 96%;
-
+    --font-sans: "Geist Variable", "Noto Sans Thai Variable", system-ui, sans-serif;
+    --font-display: var(--font-sans);
+    --background: 220 33% 98%;
+    --foreground: 226 27% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: var(--foreground);
+    --muted: 220 27% 94%;
+    --muted-foreground: 220 10% 37%;
+    --border: 222 15% 85%;
+    --input: var(--border);
+    --ring: 220 94% 50%;
+    --primary: 221 86% 49%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 17% 20%;
+    --secondary-foreground: 220 33% 98%;
+    --action: #225fe7;
+    --accent: #2869f3;
     --success: 151 58% 35%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 46%;
@@ -35,25 +33,21 @@
   }
 
   .dark {
-    --background: 180 14% 3%;
-    --foreground: 60 12% 94%;
-
-    --card: 180 12% 5%;
-    --card-foreground: 60 12% 94%;
-
-    --muted: 180 8% 10%;
-    --muted-foreground: 180 5% 61%;
-
-    --border: 180 7% 17%;
-    --input: 180 7% 17%;
-    --ring: 187 100% 50%;
-
-    --primary: 187 100% 50%;
-    --primary-foreground: 180 20% 4%;
-
-    --secondary: 60 8% 86%;
-    --secondary-foreground: 180 14% 3%;
-
+    --background: 220 16% 3.7%;
+    --foreground: 220 25% 98%;
+    --card: 225 12% 7%;
+    --card-foreground: var(--foreground);
+    --muted: 220 11% 12%;
+    --muted-foreground: 222 8% 68%;
+    --border: 225 10% 16%;
+    --input: var(--border);
+    --ring: 218 100% 68%;
+    --primary: 218 100% 69%;
+    --primary-foreground: 220 20% 4%;
+    --secondary: 222 14% 86%;
+    --secondary-foreground: 220 16% 4%;
+    --action: #2864eb;
+    --accent: #4584ff;
     --success: 151 62% 48%;
     --success-foreground: 180 20% 4%;
     --warning: 38 95% 58%;
@@ -72,7 +66,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: var(--header-height);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -88,7 +82,6 @@
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
   }
 
   a,

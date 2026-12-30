@@ -1,149 +1,224 @@
 import type { LocalizedText } from "@/components/providers/LanguageProvider";
-import { siteConfig, type Project } from "@/data/siteConfig";
 
 export type ProjectArea = "Web" | "Mobile" | "AI" | "Data";
 
-export type LatestShipped = {
-  label: LocalizedText;
-  date: string;
-  url: string;
-};
-
-export type PortfolioProject = Project & {
+export type PortfolioProject = {
+  id: string;
+  title: string;
+  category: LocalizedText;
   areas: ProjectArea[];
-  githubRepo: string;
-  latestShipped?: LatestShipped;
-};
-
-const areaMap: Record<string, ProjectArea[]> = {
-  "isan-air-intelligence": ["Web", "AI", "Data"],
-  nowtuneup: ["Web", "Mobile", "Data"],
-  nowerp: ["Web", "Data"],
-  "nowhere-stock": ["Web", "Data"],
-  fastfiles: ["Web"],
-};
-
-function enrichProject(project: Project): PortfolioProject {
-  const githubRepo = project.githubUrl.replace("https://github.com/", "").replace(/\/$/, "");
-
-  if (project.id === "isan-air-intelligence") {
-    return {
-      ...project,
-      summary: {
-        en: "A production-minded PM2.5/AQI intelligence platform for all 20 provinces in Northeast Thailand, combining realtime monitoring, a 168-hour forecast surface and closed-day forecast verification against later reference data.",
-        th: "แพลตฟอร์ม PM2.5/AQI สำหรับ 20 จังหวัดภาคอีสาน ที่รวม realtime monitoring, พยากรณ์ล่วงหน้า 168 ชั่วโมง และระบบตรวจสอบผลย้อนหลังโดยเทียบค่าที่เคยทำนายกับข้อมูลอ้างอิงหลังสิ้นวัน",
-      },
-      solution: {
-        en: "Separated observed and synthetic data, moved multi-season retraining to a Supabase-only source of truth, exposed system health, and added source-specific forecast verification with closed-day scoring instead of heuristic confidence claims.",
-        th: "แยก observed/synthetic data, ย้าย multi-season retraining ให้ใช้ Supabase เป็น source of truth, แสดง system health และเพิ่ม forecast verification แยกตามแหล่งข้อมูลพร้อม closed-day scoring แทนการอ้าง confidence แบบ heuristic",
-      },
-      proof: [
-        { en: "20 Northeast provinces with a 168-hour forecast surface", th: "ครอบคลุม 20 จังหวัดภาคอีสาน พร้อมพยากรณ์ 168 ชั่วโมง" },
-        { en: "Closed-day forecast verification history with source-specific reports", th: "มีประวัติเทียบค่าทำนายหลังสิ้นวัน พร้อมรายงานแยกตามแหล่งข้อมูล" },
-        { en: "Supabase-only monthly training source of truth with lineage-preserving archive", th: "Monthly retraining ใช้ Supabase เป็น source of truth พร้อม archive ที่เก็บ lineage" },
-      ],
-      areas: ["Web", "AI", "Data"],
-      githubRepo,
-      latestShipped: {
-        label: {
-          en: "Forecast verification rollout · closed-day evaluation",
-          th: "Forecast verification · ประเมินผลหลังสิ้นวัน",
-        },
-        date: "2026-09-14",
-        url: "https://github.com/kzabCde/THAI-AIR-INTELLIGENCE-LITE/commit/282f0de76f1fe8c2cbf4f2b55d1e6260aabae77b",
-      },
-    };
-  }
-
-  if (project.id === "nowtuneup") {
-    return {
-      ...project,
-      summary: {
-        en: "A local-first Android OBD-II vehicle monitor with Bluetooth Classic/USB connectivity, the Graphite UI & Motion refresh, and a Next.js release site backed by signed GitHub releases.",
-        th: "แอป Android OBD-II แบบ local-first รองรับ Bluetooth Classic/USB พร้อม Graphite UI & Motion และเว็บไซต์ Next.js สำหรับแจก signed release ผ่าน GitHub อย่างควบคุม",
-      },
-      solution: {
-        en: "Kept OBD operations read-only, preserved on-device profiles and history, rebuilt the interface around Material 3 motion/accessibility, and automated tested APK signing, SHA-256 verification and release delivery through GitHub Actions.",
-        th: "คงการทำงาน OBD แบบ read-only เก็บโปรไฟล์และประวัติไว้บนเครื่อง ปรับ UI ใหม่ด้วย Material 3 พร้อม motion/accessibility และทำ pipeline ทดสอบ เซ็น APK ตรวจ SHA-256 และเผยแพร่ release ผ่าน GitHub Actions",
-      },
-      proof: [
-        { en: "v1.15.0 published with signed APK and SHA-256 checksum", th: "เผยแพร่ v1.15.0 พร้อม signed APK และ SHA-256 checksum แล้ว" },
-        { en: "Graphite UI & Motion across vehicle setup, dashboard, diagnostics and Time Slip", th: "Graphite UI & Motion ครอบคลุม vehicle setup, dashboard, diagnostics และ Time Slip" },
-        { en: "Local-first, read-only OBD path with user-created profiles and no sample vehicles", th: "Local-first และ read-only OBD โดยผู้ใช้สร้างโปรไฟล์เอง ไม่มีรถตัวอย่างเริ่มต้น" },
-      ],
-      areas: ["Web", "Mobile", "Data"],
-      githubRepo,
-      latestShipped: {
-        label: {
-          en: "v1.15.0 · Graphite UI & Motion",
-          th: "v1.15.0 · Graphite UI & Motion",
-        },
-        date: "2026-09-13",
-        url: "https://github.com/kzabCde/NowTuneUp-Smart-OBD-Vehicle-Monitor/releases/tag/v1.15.0",
-      },
-    };
-  }
-
-  return {
-    ...project,
-    areas: areaMap[project.id] ?? ["Web"],
-    githubRepo,
-  };
-}
-
-const nowInfoProject: PortfolioProject = {
-  id: "nowinfo",
-  title: "NowInfo",
-  category: {
-    en: "News intelligence · Local-first",
-    th: "News Intelligence · Local-first",
-  },
-  summary: {
-    en: "A source-first world news desk that combines live RSS headlines, conservative event grouping, regional context and a browser-local reading workspace in one Thai/English interface.",
-    th: "ศูนย์รวมข่าวโลกแบบ source-first ที่รวม live RSS, การจัดกลุ่มเหตุการณ์อย่างระมัดระวัง, มุมมองตามภูมิภาค และพื้นที่ติดตามข่าวแบบ local-first ไว้ในอินเทอร์เฟซไทย/อังกฤษเดียว",
-  },
-  problem: {
-    en: "Following global news across many publishers is fragmented, while aggressive summarization can hide source context or imply certainty that the underlying headlines do not support.",
-    th: "การติดตามข่าวโลกจากหลายสำนักกระจัดกระจาย และการสรุปที่แรงเกินไปอาจทำให้บริบทของแหล่งข่าวหายหรือสร้างความมั่นใจเกินกว่าหลักฐานจากพาดหัวจริง",
-  },
-  role: {
-    en: "Product architecture, RSS ingestion, event grouping, local workspace design, responsive dashboard UX and production deployment.",
-    th: "ออกแบบ Product architecture, RSS ingestion, event grouping, local workspace, responsive dashboard UX และ production deployment",
-  },
-  solution: {
-    en: "Preserved publisher links, grouped related headlines conservatively, exposed source health and regional activity, and kept interests, follows, reading state and saved stories in browser storage without requiring accounts.",
-    th: "คงลิงก์ต้นทางของสำนักข่าว จัดกลุ่มพาดหัวที่เกี่ยวข้องแบบ conservative แสดง source health และกิจกรรมตามภูมิภาค พร้อมเก็บ interests, การติดตาม, สถานะการอ่าน และข่าวที่บันทึกไว้ใน browser โดยไม่บังคับสร้างบัญชี",
-  },
-  proof: [
-    { en: "17 RSS feeds with independent source-failure handling", th: "17 RSS feeds พร้อมแยกจัดการกรณีแต่ละ source ล้มเหลว" },
-    { en: "World map, topic filters and 24-hour publication activity", th: "แผนที่โลก ตัวกรองหัวข้อ และกราฟกิจกรรมข่าวย้อนหลัง 24 ชั่วโมง" },
-    { en: "Local-first follows, reading state, saved stories and JSON backup", th: "ติดตามหัวข้อ สถานะการอ่าน ข่าวที่บันทึก และ JSON backup แบบ local-first" },
-  ],
-  tech: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "RSS",
-    "fast-xml-parser",
-    "LocalStorage",
-    "Vercel",
-  ],
-  liveUrl: "https://nowinfo.vercel.app/",
-  githubUrl: "https://github.com/kzabCde/nowinfo",
-  featured: true,
-  areas: ["Web", "Data"],
-  githubRepo: "kzabCde/nowinfo",
-  latestShipped: {
-    label: {
-      en: "v0.3 · source-first world news workspace",
-      th: "v0.3 · workspace ข่าวโลกแบบ source-first",
-    },
-    date: "2026-09-12",
-    url: "https://github.com/kzabCde/nowinfo",
-  },
+  summary: LocalizedText;
+  problem: LocalizedText;
+  role: LocalizedText;
+  solution: LocalizedText;
+  proof: LocalizedText[];
+  tech: string[];
+  liveUrl?: string;
+  githubRepo?: string;
+  latestShipped?: { label: LocalizedText; date: string; url: string };
 };
 
 export const portfolioProjects: PortfolioProject[] = [
-  ...siteConfig.projects.map((project) => enrichProject(project)),
-  nowInfoProject,
+  {
+    id: "isan-air-intelligence",
+    title: "Isan Air Intelligence",
+    category: { en: "Air quality forecasting", th: "พยากรณ์คุณภาพอากาศ" },
+    areas: ["Web", "AI", "Data"],
+    summary: {
+      en: "Track PM2.5 across 20 provinces in Northeast Thailand and explore a seven-day forecast.",
+      th: "ติดตามค่าฝุ่น PM2.5 ใน 20 จังหวัดภาคอีสาน พร้อมดูแนวโน้มล่วงหน้า 7 วัน",
+    },
+    problem: {
+      en: "Readings and forecasts arrive at different times. A stale reading can easily look like a current one.",
+      th: "ค่าตรวจวัดกับค่าพยากรณ์มาจากหลายแหล่งและอัปเดตคนละเวลา ผู้ใช้จึงอาจเข้าใจว่าข้อมูลเก่าคือค่าปัจจุบัน",
+    },
+    role: {
+      en: "I designed the dashboard, built the Supabase data pipeline and set up model training and evaluation.",
+      th: "ผมออกแบบแดชบอร์ด สร้างระบบรับข้อมูลด้วย Supabase และดูแลการฝึกและประเมินโมเดล",
+    },
+    solution: {
+      en: "The dashboard separates observations from estimates and shows when each source last updated. After each day closes, it compares the saved predictions with reference readings.",
+      th: "แยกค่าที่วัดจริงออกจากค่าประมาณ แสดงเวลาที่แต่ละแหล่งอัปเดต และนำคำพยากรณ์ที่บันทึกไว้มาเทียบกับค่าอ้างอิงหลังสิ้นวัน",
+    },
+    proof: [
+      { en: "168 hours of forecasts by province", th: "พยากรณ์รายจังหวัดล่วงหน้า 168 ชั่วโมง" },
+      { en: "Daily reports on forecast accuracy by source", th: "รายงานความแม่นยำรายวันแยกตามแหล่งข้อมูล" },
+      { en: "Monthly retraining with a record of each dataset", th: "ฝึกโมเดลรายเดือนและเก็บประวัติชุดข้อมูลทุกครั้ง" },
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Recharts", "Leaflet", "Python"],
+    liveUrl: "https://isanair.vercel.app/system",
+    githubRepo: "KZnowhere/THAI-AIR-INTELLIGENCE-LITE",
+    latestShipped: {
+      label: { en: "Offline evaluation reports with charts for each province", th: "รายงานประเมินผลแบบออฟไลน์พร้อมกราฟแยกรายจังหวัด" },
+      date: "2026-12-29",
+      url: "https://github.com/KZnowhere/THAI-AIR-INTELLIGENCE-LITE/commit/fd52e743c8e949ef39011a5a3ea510c404323b43",
+    },
+  },
+  {
+    id: "nowtuneup",
+    title: "NowTuneUp",
+    category: { en: "Vehicle telemetry", th: "ติดตามข้อมูลรถยนต์" },
+    areas: ["Mobile", "Web", "Data"],
+    summary: {
+      en: "An Android dashboard that reads vehicle data over Bluetooth or USB and keeps driving history on the device.",
+      th: "แดชบอร์ด Android สำหรับดูข้อมูลรถผ่าน Bluetooth หรือ USB และบันทึกประวัติไว้บนเครื่อง",
+    },
+    problem: {
+      en: "Drivers need reliable diagnostics without sending their history to a server or changing vehicle settings.",
+      th: "ผู้ขับขี่ต้องการตรวจสอบข้อมูลรถได้โดยไม่ต้องส่งประวัติขึ้นเซิร์ฟเวอร์หรือเปลี่ยนการตั้งค่าของรถ",
+    },
+    role: {
+      en: "I built the Android app, its OBD-II connection and storage layers, and the website for signed releases.",
+      th: "ผมพัฒนาแอป Android ระบบเชื่อมต่อ OBD-II การเก็บข้อมูล และเว็บไซต์สำหรับดาวน์โหลดแอปที่ลงลายเซ็นแล้ว",
+    },
+    solution: {
+      en: "The app only reads OBD-II data. Room and DataStore keep each vehicle’s profile and history local. The release site checks each build before offering it for download.",
+      th: "แอปอ่านค่า OBD-II อย่างเดียว ใช้ Room และ DataStore เก็บโปรไฟล์และประวัติรถแต่ละคันในเครื่อง และตรวจสอบไฟล์แอปก่อนเปิดให้ดาวน์โหลด",
+    },
+    proof: [
+      { en: "Android 8+ with Bluetooth Classic and USB", th: "รองรับ Android 8 ขึ้นไป ทั้ง Bluetooth Classic และ USB" },
+      { en: "Live gauges, diagnostics and time slips", th: "เกจแสดงผลสด หน้าตรวจสอบรถ และบันทึกเวลา" },
+      { en: "Signed APK with a SHA-256 checksum", th: "ไฟล์ APK ที่ลงลายเซ็นพร้อมค่า SHA-256" },
+    ],
+    tech: ["Kotlin", "Jetpack Compose", "Room", "DataStore", "OBD-II", "ELM327", "Next.js", "GitHub Actions"],
+    liveUrl: "https://nowtuneup.vercel.app/",
+    githubRepo: "KZnowhere/NowTuneUp-Smart-OBD-Vehicle-Monitor",
+    latestShipped: {
+      label: { en: "Verified APK downloads directly from the website", th: "ดาวน์โหลด APK ที่ผ่านการตรวจสอบจากเว็บไซต์โดยตรง" },
+      date: "2026-12-14",
+      url: "https://github.com/KZnowhere/NowTuneUp-Smart-OBD-Vehicle-Monitor/commit/6bf2a6be361418947478d632588fb31961e97d5e",
+    },
+  },
+  {
+    id: "nowerp",
+    title: "NowERP",
+    category: { en: "Business software", th: "ระบบบริหารธุรกิจ" },
+    areas: ["Web", "Data"],
+    summary: {
+      en: "A bilingual workspace for teams that manage multiple companies, with separate permissions and billing for each.",
+      th: "ระบบจัดการหลายบริษัทสำหรับทีมงาน รองรับภาษาไทยและอังกฤษ พร้อมแยกสิทธิ์และการชำระเงินของแต่ละบริษัท",
+    },
+    problem: {
+      en: "One person may work for several companies. Switching between them must never expose another company’s data.",
+      th: "คนคนเดียวอาจทำงานให้หลายบริษัท เมื่อสลับบริษัทจึงต้องเห็นเฉพาะข้อมูลที่ได้รับอนุญาต",
+    },
+    role: {
+      en: "I designed the data model, onboarding and permissions, then integrated subscriptions and built both language versions.",
+      th: "ผมออกแบบฐานข้อมูล ขั้นตอนเริ่มใช้ระบบ และการกำหนดสิทธิ์ พร้อมเชื่อมการชำระเงินและพัฒนาหน้าจอทั้งสองภาษา",
+    },
+    solution: {
+      en: "Each business record belongs to a company. Database policies check membership and role for every request, and the public site stays separate from the signed-in workspace.",
+      th: "ผูกข้อมูลแต่ละรายการกับบริษัท ตรวจสิทธิ์สมาชิกและบทบาทที่ฐานข้อมูลทุกครั้ง และแยกหน้าสาธารณะออกจากหน้าทำงานหลังเข้าสู่ระบบ",
+    },
+    proof: [
+      { en: "Multiple companies per account", th: "บัญชีเดียวเข้าใช้งานได้หลายบริษัท" },
+      { en: "Row-level access policies in Supabase", th: "กำหนดสิทธิ์เข้าถึงข้อมูลระดับแถวด้วย Supabase" },
+      { en: "Stripe subscriptions", th: "จัดการค่าสมาชิกผ่าน Stripe" },
+    ],
+    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "RLS", "Stripe", "next-intl", "TanStack Query"],
+  },
+  {
+    id: "nowinfo",
+    title: "NowInfo",
+    category: { en: "World news reader", th: "ติดตามข่าวทั่วโลก" },
+    areas: ["Web", "Data"],
+    summary: {
+      en: "Explore world news on a map, compare coverage and save stories in your browser without an account.",
+      th: "สำรวจข่าวทั่วโลกบนแผนที่ เปรียบเทียบข่าวจากหลายสำนัก และบันทึกเรื่องที่สนใจในเบราว์เซอร์โดยไม่ต้องสมัครสมาชิก",
+    },
+    problem: {
+      en: "A story can span dozens of headlines. Grouping them too loosely risks mixing separate events and losing the source.",
+      th: "เหตุการณ์หนึ่งอาจมีหลายพาดหัว หากจัดกลุ่มกว้างเกินไปก็อาจรวมคนละเหตุการณ์เข้าด้วยกันจนตามที่มาได้ยาก",
+    },
+    role: {
+      en: "I built the RSS reader, grouped related headlines and designed a Thai and English dashboard with a personal reading list.",
+      th: "ผมสร้างระบบอ่าน RSS และจัดกลุ่มพาดหัวที่เกี่ยวข้อง ออกแบบแดชบอร์ดสองภาษา พร้อมรายการข่าวส่วนตัว",
+    },
+    solution: {
+      en: "Each headline keeps its original publisher link. Feeds load independently, and the browser saves followed topics, reading history and bookmarks locally.",
+      th: "เก็บลิงก์ต้นฉบับของทุกข่าว ดึงข้อมูลจากแต่ละสำนักแยกกัน และเก็บหัวข้อที่ติดตาม ประวัติ และข่าวที่บันทึกไว้ในเบราว์เซอร์",
+    },
+    proof: [
+      { en: "Independent RSS feeds from Thai and international publishers", th: "อ่าน RSS แยกตามสำนักข่าวไทยและต่างประเทศ" },
+      { en: "Map, topic filters and a 24-hour timeline", th: "แผนที่ ตัวกรองหัวข้อ และช่วงเวลาข่าวย้อนหลัง 24 ชั่วโมง" },
+      { en: "Local reading lists with JSON backups", th: "สำรองรายการข่าวในเครื่องเป็นไฟล์ JSON" },
+    ],
+    tech: ["Next.js", "React", "TypeScript", "RSS", "fast-xml-parser", "LocalStorage", "Vercel"],
+    liveUrl: "https://nowinfo.vercel.app/",
+    githubRepo: "KZnowhere/nowinfo",
+    latestShipped: {
+      label: { en: "Expanded coverage from Thai publishers", th: "เพิ่มแหล่งข่าวจากสำนักข่าวไทย" },
+      date: "2026-09-18",
+      url: "https://github.com/KZnowhere/nowinfo/commit/3f3a16fa7a66ae9898a00da7feb2ba50a084659a",
+    },
+  },
+  {
+    id: "nowhere-stock",
+    title: "Nowhere Inside Stock",
+    category: { en: "Market analysis", th: "วิเคราะห์ตลาดหุ้น" },
+    areas: ["Web", "Data"],
+    summary: {
+      en: "Research Thai and US stocks with interactive charts, side-by-side comparisons and local watchlists.",
+      th: "ติดตามหุ้นไทยและสหรัฐฯ ด้วยกราฟแบบโต้ตอบ เปรียบเทียบหุ้น และเก็บรายการที่สนใจไว้ในเครื่อง",
+    },
+    problem: {
+      en: "When markets trade on different days, comparing prices by row can give a misleading picture.",
+      th: "ตลาดแต่ละประเทศมีวันเปิดทำการต่างกัน หากเทียบราคาตามลำดับแถวก็อาจจับคู่ข้อมูลผิดวัน",
+    },
+    role: {
+      en: "I connected the market data, designed the charts and built the client-side state for research and portfolio tracking.",
+      th: "ผมเชื่อมข้อมูลตลาด ออกแบบกราฟ และจัดการข้อมูลการค้นคว้ากับพอร์ตในฝั่งเบราว์เซอร์",
+    },
+    solution: {
+      en: "The comparison view aligns trading dates across stocks and shows the sample size alongside each correlation. Watchlists stay on the device.",
+      th: "ระบบจับคู่ข้อมูลตามวันซื้อขายจริง แสดงจำนวนตัวอย่างที่ใช้คำนวณสหสัมพันธ์ และบันทึกรายการหุ้นไว้ในเครื่อง",
+    },
+    proof: [
+      { en: "Thai and US ticker search via Yahoo Finance", th: "ค้นหาหุ้นไทยและสหรัฐฯ ผ่าน Yahoo Finance" },
+      { en: "Compare two to four stocks by trading date", th: "เปรียบเทียบหุ้น 2 ถึง 4 ตัวตามวันซื้อขาย" },
+      { en: "Portfolio ledger with JSON import and export", th: "บันทึกธุรกรรมในพอร์ตพร้อมนำเข้าและส่งออก JSON" },
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Yahoo Finance", "Recharts", "Zustand"],
+    githubRepo: "KZnowhere/Nowhereinsidestock",
+    latestShipped: {
+      label: { en: "Bilingual market dashboard and stock research tools", th: "แดชบอร์ดตลาดหุ้นสองภาษาและเครื่องมือวิเคราะห์หุ้น" },
+      date: "2026-12-30",
+      url: "https://github.com/KZnowhere/Nowhereinsidestock/commit/017ddcaa377ff7ee1de82e8057c3dc06eb2b0125",
+    },
+  },
+  {
+    id: "fastfiles",
+    title: "FastFiles",
+    category: { en: "Browser file tools", th: "เครื่องมือจัดการไฟล์" },
+    areas: ["Web"],
+    summary: {
+      en: "Organize PDFs, edit images and make QR codes directly in the browser without uploading personal files.",
+      th: "จัดหน้า PDF แก้รูป และสร้าง QR Code ในเบราว์เซอร์โดยไม่ต้องอัปโหลดไฟล์ส่วนตัว",
+    },
+    problem: {
+      en: "A small job like combining pages or adding a watermark often means sending private files to an unfamiliar service.",
+      th: "งานเล็ก ๆ อย่างรวมหน้าเอกสารหรือใส่ลายน้ำมักต้องส่งไฟล์ส่วนตัวให้บริการภายนอก",
+    },
+    role: {
+      en: "I built the editing tools, previews and file export workflow for mobile and desktop browsers.",
+      th: "ผมพัฒนาเครื่องมือแก้ไข ระบบดูตัวอย่าง และขั้นตอนส่งออกไฟล์ทั้งบนมือถือและคอมพิวเตอร์",
+    },
+    solution: {
+      en: "PDF libraries, Canvas and Web Workers process files on the device. Users can check the result before exporting one file or a batch.",
+      th: "ใช้ไลบรารี PDF ร่วมกับ Canvas และ Web Workers ประมวลผลในเครื่อง ผู้ใช้ดูตัวอย่างก่อนส่งออกทีละไฟล์หรือหลายไฟล์ได้",
+    },
+    proof: [
+      { en: "Merge, split and rearrange PDFs or convert Word files", th: "รวม แยก จัดหน้า PDF และแปลงไฟล์ Word" },
+      { en: "Live image previews and batch watermarking", th: "ดูตัวอย่างภาพทันทีและใส่ลายน้ำหลายไฟล์พร้อมกัน" },
+      { en: "Local QR generation and an installable web app", th: "สร้าง QR Code ในเครื่องและติดตั้งเว็บแอปได้" },
+    ],
+    tech: ["Next.js", "React", "TypeScript", "pdf-lib", "PDF.js", "Canvas", "Web Workers", "PWA"],
+    liveUrl: "https://fastfiless.vercel.app/",
+    githubRepo: "KZnowhere/FastFiles",
+    latestShipped: {
+      label: { en: "Searchable tool catalog in Thai and English", th: "ค้นหาเครื่องมือได้ทั้งภาษาไทยและอังกฤษ" },
+      date: "2026-12-30",
+      url: "https://github.com/KZnowhere/FastFiles/commit/e700359ddcd0d1b575569100fe4421b1f566aabb",
+    },
+  },
 ];

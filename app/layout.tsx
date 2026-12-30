@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/noto-sans-thai";
 import "./globals.css";
+import "./portfolio.css";
 import {
   ThemeProvider,
   themeInitScript,
@@ -8,28 +10,16 @@ import {
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { siteConfig } from "@/data/siteConfig";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
 const canonicalUrl = siteConfig.siteUrl || undefined;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "NOWHEREDEV — Product Engineer · Full Stack · Data & AI",
-    template: "%s — NOWHEREDEV",
+    default: "NowhereDev — Product Engineer",
+    template: "%s — NowhereDev",
   },
   description:
-    "Proof-first product engineering portfolio covering full-stack web systems, Android, data platforms, AI workflows and production operations.",
+    "Explore web and Android apps, data tools and interactive graphics by NowhereDev, a product engineer based in Thailand.",
   keywords: [
     "Product Engineer",
     "Full Stack Developer",
@@ -46,9 +36,9 @@ export const metadata: Metadata = {
   creator: "NowhereDev",
   alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
   openGraph: {
-    title: "NOWHEREDEV — Proof-first Product Engineer",
+    title: "NowhereDev — Product Engineer",
     description:
-      "Production-minded web, Android, data and AI systems — shown through shipped products and technical evidence.",
+      "Explore web and Android apps, data tools and interactive graphics by NowhereDev, a product engineer based in Thailand.",
     type: "website",
     locale: "en_US",
     alternateLocale: ["th_TH"],
@@ -57,9 +47,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NOWHEREDEV — Proof-first Product Engineer",
+    title: "NowhereDev — Product Engineer",
     description:
-      "Production-minded web, Android, data and AI systems — shown through shipped products and technical evidence.",
+      "Explore web and Android apps, data tools and interactive graphics by NowhereDev, a product engineer based in Thailand.",
   },
   robots: {
     index: true,
@@ -68,10 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f5f0" },
-    { media: "(prefers-color-scheme: dark)", color: "#070a0a" },
-  ],
+  themeColor: "#08090b",
 };
 
 const structuredData = {
@@ -102,11 +89,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script

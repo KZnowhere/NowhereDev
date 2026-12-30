@@ -90,34 +90,6 @@ export const portfolioProjects: PortfolioProject[] = [
     },
   },
   {
-    id: "nowerp",
-    title: "NowERP",
-    category: { en: "Business software", th: "ระบบบริหารธุรกิจ" },
-    areas: ["Web", "Data"],
-    summary: {
-      en: "A bilingual workspace for teams that manage multiple companies, with separate permissions and billing for each.",
-      th: "ระบบจัดการหลายบริษัทสำหรับทีมงาน รองรับภาษาไทยและอังกฤษ พร้อมแยกสิทธิ์และการชำระเงินของแต่ละบริษัท",
-    },
-    problem: {
-      en: "One person may work for several companies. Switching between them must never expose another company’s data.",
-      th: "คนคนเดียวอาจทำงานให้หลายบริษัท เมื่อสลับบริษัทจึงต้องเห็นเฉพาะข้อมูลที่ได้รับอนุญาต",
-    },
-    role: {
-      en: "I designed the data model, onboarding and permissions, then integrated subscriptions and built both language versions.",
-      th: "ผมออกแบบฐานข้อมูล ขั้นตอนเริ่มใช้ระบบ และการกำหนดสิทธิ์ พร้อมเชื่อมการชำระเงินและพัฒนาหน้าจอทั้งสองภาษา",
-    },
-    solution: {
-      en: "Each business record belongs to a company. Database policies check membership and role for every request, and the public site stays separate from the signed-in workspace.",
-      th: "ผูกข้อมูลแต่ละรายการกับบริษัท ตรวจสิทธิ์สมาชิกและบทบาทที่ฐานข้อมูลทุกครั้ง และแยกหน้าสาธารณะออกจากหน้าทำงานหลังเข้าสู่ระบบ",
-    },
-    proof: [
-      { en: "Multiple companies per account", th: "บัญชีเดียวเข้าใช้งานได้หลายบริษัท" },
-      { en: "Row-level access policies in Supabase", th: "กำหนดสิทธิ์เข้าถึงข้อมูลระดับแถวด้วย Supabase" },
-      { en: "Stripe subscriptions", th: "จัดการค่าสมาชิกผ่าน Stripe" },
-    ],
-    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "RLS", "Stripe", "next-intl", "TanStack Query"],
-  },
-  {
     id: "nowinfo",
     title: "NowInfo",
     category: { en: "World news reader", th: "ติดตามข่าวทั่วโลก" },
@@ -153,8 +125,8 @@ export const portfolioProjects: PortfolioProject[] = [
     },
   },
   {
-    id: "nowhere-stock",
-    title: "Nowhere Inside Stock",
+    id: "nowinsidestock",
+    title: "NowInsideStock",
     category: { en: "Market analysis", th: "วิเคราะห์ตลาดหุ้น" },
     areas: ["Web", "Data"],
     summary: {
@@ -179,6 +151,7 @@ export const portfolioProjects: PortfolioProject[] = [
       { en: "Portfolio ledger with JSON import and export", th: "บันทึกธุรกรรมในพอร์ตพร้อมนำเข้าและส่งออก JSON" },
     ],
     tech: ["Next.js", "React", "TypeScript", "Yahoo Finance", "Recharts", "Zustand"],
+    liveUrl: "https://nowinsidestock.vercel.app/",
     githubRepo: "KZnowhere/Nowhereinsidestock",
     latestShipped: {
       label: { en: "Bilingual market dashboard and stock research tools", th: "แดชบอร์ดตลาดหุ้นสองภาษาและเครื่องมือวิเคราะห์หุ้น" },

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
-  ArrowUpRight, Box, ChartNoAxesCombined, Check, Files, Gauge, Github,
+  ArrowUpRight, ChartNoAxesCombined, Check, Files, Gauge, Github,
   Globe2, LayoutGrid, List, Wind, X, type LucideIcon,
 } from "lucide-react";
 import { portfolioProjects, type PortfolioProject, type ProjectArea } from "@/data/portfolioProjects";
@@ -12,8 +12,8 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 type Filter = "All" | ProjectArea;
 const filters: Filter[] = ["All", "Web", "Mobile", "AI", "Data"];
 const marks: Record<string, LucideIcon> = {
-  "isan-air-intelligence": Wind, nowtuneup: Gauge, nowerp: Box,
-  nowinfo: Globe2, "nowhere-stock": ChartNoAxesCombined, fastfiles: Files,
+  "isan-air-intelligence": Wind, nowtuneup: Gauge,
+  nowinfo: Globe2, nowinsidestock: ChartNoAxesCombined, fastfiles: Files,
 };
 
 function Cover({ project }: { project: PortfolioProject }) {

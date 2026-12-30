@@ -74,18 +74,18 @@ export default function Navbar() {
           </button>
         </div>
         <div id="nav-links" className="nav-links" data-open={open}>
-          {siteConfig.navLinks.map(({ href, label }) => {
-            const anchor = href.startsWith("#");
-            const selected = home ? href === "#" + active : !anchor;
-            return (
-              <Link key={href} href={anchor ? linkTo(href) : href}
-                aria-current={selected ? (anchor ? "location" : "page") : undefined}
-                onClick={() => setOpen(false)}>
-                {label[language]}
-                {!anchor && <ArrowUpRight size={14} aria-hidden />}
-              </Link>
-            );
-          })}
+          {siteConfig.navLinks.map(({ href, label }) => href.startsWith("#") ? (
+            <Link key={href} href={linkTo(href)}
+              aria-current={home && href === "#" + active ? "location" : undefined}
+              onClick={() => setOpen(false)}>
+              {label[language]}
+            </Link>
+          ) : (
+            <a key={href} href={href} target="_blank" rel="noopener noreferrer"
+              onClick={() => setOpen(false)}>
+              {label[language]} <ArrowUpRight size={14} aria-hidden />
+            </a>
+          ))}
           <Link className="menu-contact" href={linkTo("#contact")} onClick={() => setOpen(false)}>
             {th ? "ติดต่อผม" : "Let’s talk"} <ArrowUpRight size={17} aria-hidden />
           </Link>

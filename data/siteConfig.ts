@@ -1,3 +1,5 @@
+export const playgroundUrl = "https://nowidk.vercel.app/";
+
 export const siteConfig = {
   brand: "NOWHEREDEV",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://nowheredev.vercel.app",
@@ -5,7 +7,7 @@ export const siteConfig = {
     { label: { en: "Home", th: "หน้าแรก" }, href: "#home" },
     { label: { en: "Work", th: "ผลงาน" }, href: "#projects" },
     { label: { en: "About", th: "เกี่ยวกับผม" }, href: "#about" },
-    { label: { en: "Playground", th: "Playground" }, href: "/playground" },
+    { label: { en: "Playground", th: "Playground" }, href: playgroundUrl },
   ],
   hero: {
     description: {
@@ -47,8 +49,8 @@ export const siteConfig = {
     {
       title: { en: "Product engineering", th: "พัฒนาเว็บและแอปมือถือ" },
       description: {
-        en: "I build web and Android apps, from separating company records in NowERP to shipping signed builds of NowTuneUp.",
-        th: "ผมดูแลตั้งแต่การแยกข้อมูลของแต่ละบริษัทใน NowERP ไปจนถึงการลงลายเซ็นและแจกจ่ายแอป NowTuneUp บน Android",
+        en: "I build web and Android apps, from in-browser image editing in FastFiles to signed releases of NowTuneUp.",
+        th: "ผมพัฒนาเว็บและแอป Android ตั้งแต่เครื่องมือแก้รูปในเบราว์เซอร์ของ FastFiles ไปจนถึงการลงลายเซ็นและเผยแพร่แอป NowTuneUp",
       },
       tools: ["Next.js", "React", "TypeScript", "Kotlin", "Supabase", "GitHub Actions"],
     },

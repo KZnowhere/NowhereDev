@@ -380,6 +380,20 @@
 .as-list .project:is(:hover,:focus-within) .open-project { background: var(--action); color: white; }
 .as-list .project h3 button::after { border-radius: 3px; }
 
+/* With five entries, place two lead projects above a row of three. */
+@media (min-width: 1001px) {
+  .projects:not(.as-list):has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .projects:not(.as-list):has(> :nth-child(5):last-child) > .project { grid-column: span 3; }
+  .projects:not(.as-list):has(> :nth-child(5):last-child) > .project:nth-child(n+3) { grid-column: span 2; }
+}
+@media (min-width: 661px) and (max-width: 1000px) {
+  .projects:not(.as-list) > .project:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; }
+  .projects:not(.as-list) > .project:last-child:nth-child(odd):not(:only-child) .project-cover { aspect-ratio: 3.6; }
+  .projects:not(.as-list) > .project:last-child:nth-child(odd):not(:only-child) .project-logo { font-size: 3.5cqw; }
+}
+
 /* Case study */
 html:has(.case[open]) { overflow: hidden; }
 .case {

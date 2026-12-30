@@ -14,7 +14,11 @@ test("filter, switch views and read a case study without losing the selection", 
   await page.goto("/");
   await page.getByRole("link", { name: "View work" }).click();
   const work = page.locator("#projects");
-  await expect(work.locator("article")).toHaveCount(6);
+  await expect(work.locator("article")).toHaveCount(5);
+  await expect(work.locator("article h3")).toHaveText([
+    "Isan Air Intelligence", "NowTuneUp", "NowInfo", "NowInsideStock", "FastFiles",
+  ]);
+  await expect(page.locator("#about a", { hasText: "NowIDK" })).toHaveAttribute("href", "https://nowidk.vercel.app/");
   await work.getByRole("button", { name: "Mobile", exact: true }).click();
   await expect(work.locator("article")).toHaveCount(1);
   await work.getByRole("button", { name: "List view" }).click();
@@ -31,8 +35,10 @@ test("filter, switch views and read a case study without losing the selection", 
   await expect(work.getByRole("button", { name: "List view" })).toHaveAttribute("aria-pressed", "true");
   await work.getByRole("button", { name: "All", exact: true }).click();
   await work.getByRole("button", { name: "Grid view" }).click();
-  await work.getByRole("button", { name: /case study for NowERP/ }).click();
-  await expect(page.getByRole("dialog").getByRole("link")).toHaveCount(0);
+  await work.getByRole("button", { name: /case study for NowInsideStock/ }).click();
+  const stock = page.getByRole("dialog", { name: "NowInsideStock" });
+  await expect(stock.getByRole("link", { name: "Visit site" })).toHaveAttribute("href", "https://nowinsidestock.vercel.app/");
+  await expect(stock.getByRole("link", { name: "Source code" })).toHaveAttribute("href", "https://github.com/KZnowhere/Nowhereinsidestock");
   await page.getByRole("button", { name: "Close case study" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -50,7 +56,12 @@ test("language and theme persist across navigation and narrow viewports", async 
     await expect(menu).toBeFocused();
     await menu.click();
   }
-  await nav.getByRole("link", { name: "Playground" }).click();
+  const playground = nav.getByRole("link", { name: "Playground" });
+  await expect(playground).toHaveAttribute("href", "https://nowidk.vercel.app/");
+  await expect(playground).toHaveAttribute("target", "_blank");
+  await expect(page.locator("#about a", { hasText: "NowIDK" })).toHaveAttribute("href", "https://nowidk.vercel.app/");
+  // Existing bookmarks should still load the local experiments.
+  await page.goto("/playground");
   await expect(page.getByTestId("experiment-gallery").locator("article")).toHaveCount(8);
   await checkLayout(page, 320, 700);
   await page.reload();

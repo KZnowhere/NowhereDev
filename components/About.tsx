@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "./providers/LanguageProvider";
-import { siteConfig } from "@/data/siteConfig";
+import { playgroundUrl, siteConfig } from "@/data/siteConfig";
 import Skills from "./Skills";
 import Experience from "./Experience";
 
@@ -17,9 +16,9 @@ export default function About() {
         <div>
           <p className="bio-lead">{siteConfig.about.story[language]}</p>
           <p className="bio-detail">{siteConfig.about.approach[language]}</p>
-          <Link className="text-link" href="/playground">
-            {th ? "ลองเล่นงานทดลองของผม" : "Explore my playground"} <ArrowUpRight size={17} />
-          </Link>
+          <a className="text-link" href={playgroundUrl} target="_blank" rel="noopener noreferrer">
+            {th ? "ลองเล่นที่ NowIDK" : "Explore the NowIDK playground"} <ArrowUpRight size={17} />
+          </a>
         </div>
       </div>
       <div className="background-grid">

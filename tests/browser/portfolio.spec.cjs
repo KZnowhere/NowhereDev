@@ -1,6 +1,14 @@
 const { test, expect } = require("@playwright/test");
 
-test.use({ reducedMotion: "reduce" });
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+async function checkLayout(page, width, height) {
+  await page.setViewportSize({ width, height });
+  // WebKit may report the previous breakpoint until it has applied the resize.
+  await expect.poll(() => page.evaluate(() => [
+    window.innerWidth, document.documentElement.scrollWidth,
+  ])).toEqual([width, width]);
+}
 
 test("filter, switch views and read a case study without losing the selection", async ({ page }) => {
   await page.goto("/");
@@ -44,8 +52,7 @@ test("language and theme persist across navigation and narrow viewports", async 
   }
   await nav.getByRole("link", { name: "Playground" }).click();
   await expect(page.getByTestId("experiment-gallery").locator("article")).toHaveCount(8);
-  await page.setViewportSize({ width: 320, height: 700 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await checkLayout(page, 320, 700);
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "th");
   await expect(page.locator("html")).not.toHaveClass(/dark/);
@@ -54,19 +61,19 @@ test("language and theme persist across navigation and narrow viewports", async 
   await expect(page).toHaveURL(/\/#projects$/);
   await expect(page.getByRole("heading", { name: /ผลงานที่คัดสรร/ })).toBeInViewport();
   for (const width of [320, 390, 768, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 880 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await checkLayout(page, width, 880);
   }
 });
 
 test("the reduced-motion sculpture starts paused and supports manual navigation", async ({ page }) => {
   await page.goto("/");
   const bar = page.getByRole("group", { name: "Sculpture controls" });
-  await expect(bar.getByRole("button", { name: "Pause animation" })).toHaveCount(0);
+  expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
   await bar.getByRole("button", { name: "Previous shape" }).click();
   await expect(bar).toContainText("Infinity Loop");
   await bar.getByRole("button", { name: "Next shape" }).click();
   await expect(bar).toContainText("Particle Knot");
+  await expect(bar.getByRole("button", { name: "Pause animation" })).toHaveCount(0);
 });
 
 test("local artwork remains visible and selectable without WebGL", async ({ page }) => {
